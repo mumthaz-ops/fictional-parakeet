@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, maximum-scale=1, initial-scale=1, user-scalable=0">
+
+    <!-- Site Metas -->
+    <title>viewfooditems</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <!-- color -->
+    <link id="changeable-colors" rel="stylesheet" href="{% static 'css/colors/orange.css' %}" />
+
+    <!-- Modernizer -->
+    <script src="{% static 'js/modernizer.js' %}"></script>
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <div id="loader">
+        <div id="status"></div>
+    </div>
+    <div id="site-header">
+        <header id="header" class="header-block-top">
+            <div class="container">
+                <div class="row">
+                    <div class="main-menu">
+                        <!-- navbar -->
+                        <nav class="navbar navbar-default" id="mainNav">
+                            <div class="navbar-header">
+                                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                                <div class="logo">
+                                    <a class="navbar-brand js-scroll-trigger logo-header" href="#">
+                                        <img src="images/logo.png" alt="">
+                                    </a>
+                                </div>
+                            </div>
+                            <div id="navbar" class="navbar-collapse collapse">
+                                <ul class="nav navbar-nav navbar-right">
+                                    <li class="active"><a href="/">Home</a></li>
+
+                                    <li><a href="/login">logout</a></li>
+
+                                </ul>
+                            </div>
+                            <!-- end nav-collapse -->
+                        </nav>
+                        <!-- end navbar -->
+                    </div>
+                </div>
+                <!-- end row -->
+            </div>
+            <!-- end container-fluid -->
+        </header>
+        <!-- end header -->
+    </div>
+	<!-- end site-header -->
+  <div class="special-menu pad-top-100 parallax">
+        <div class="container">
+        </div></div>
+
+
+
+    <div id="reservation" class="reservations-main pad-top-100 pad-bottom-100">
+        <div class="container">
+            <div class="row">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="filter-category"> Category:</label>
+                        <select id="filter-category" name="filter_category" class="form-control" style="width: 200px; display: inline-block;">
+                            <option value="">All</option>
+                            {% for c in y %}
+                            <option value="{{ c.id }}">{{ c.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <label for="search-item" style="margin-left: 20px;">Search:</label>
+                        <input type="text" id="search-item" name="search_item" class="form-control" placeholder="Search items..." style="width: 300px; display: inline-block;">
+                        <button type="submit" class="btn btn-primary" style="margin-left: 10px;">Apply</button>
+                    </div>
+                    <div class="tab-menu">
+                        <table class="table table-stripped">
+                            <tr>
+                                <th>NAME</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>ACTION</th>
+                            </tr>
+                            {% for c in z %}
+                            <tr>
+                                <td>{{ c.4 }}</td>
+                                <td>{{ c.5 }}</td>
+                                <td>{{ c.6 }}</td>
+
+                                <td>
+                                    <button type="submit" class="btn btn-success"><a href="/payment?fbid={{c.0}}">Proceed to Payment</a></button>
+
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </table>
+                        <!--    <div style="margin-top: 20px;">
+                            <label for="total-price"><strong>Total Price:</strong></label>
+                            <span id="total-price">0</span>
+                        <input type="hidden" id="hidden-total" name="total_price" value="0">
+<button type="submit" class="btn btn-success">Proceed to Payment</button>
+
+                            <input type="hidden" id="hidden-total" name="total_price" value="0">
+
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <button type="submit" class="btn btn-success">Proceed to Payment</button>
+
+                            <button type="button" class="btn btn-success" id="payment-button">Proceed to Payment</button>
+                    -->    </div>
+                    </div>
+                </form>
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- end container -->
+    </div>
+    <!-- end reservations-main -->
+
+
+
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'js/all.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'js/custom.js' %}"></script>
+   <!-- <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const checkboxes = document.querySelectorAll('input[name="fooditems"]');
+            const totalPriceElement = document.getElementById('total-price');
+            const paymentButton = document.getElementById('payment-button');
+
+            function calculateTotalPrice() {
+                let total = 0;
+                checkboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        const quantityInput = document.querySelector(`input[name="quantity_${checkbox.value}"]`);
+                        const priceText = checkbox.closest('tr').querySelector('td:nth-child(4)').textContent.trim();
+                        const price = parseFloat(priceText.replace(/[^\d.]/g, '')); // Remove non-numeric characters
+                        const quantity = parseInt(quantityInput.value, 10) || 1;
+                        if (!isNaN(price)) {
+                            total += price * quantity;
+                        }
+                    }
+                });
+                totalPriceElement.textContent = total.toFixed(2);
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', calculateTotalPrice);
+            });
+
+            document.querySelectorAll('input[type="number"]').forEach(input => {
+                input.addEventListener('input', calculateTotalPrice);
+            });
+
+            paymentButton.addEventListener('click', function () {
+                const totalPrice = parseFloat(totalPriceElement.textContent);
+                if (totalPrice > 0) {
+                    window.location.href = '/payment'; // Redirect to the payment page
+                } else {
+                    alert('Please select items and quantities before proceeding to payment.');
+                }
+            });
+        totalPriceElement.textContent = total.toFixed(2);
+        document.getElementById('hidden-total').value = total.toFixed(2);
+        });
+
+
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const checkboxes = document.querySelectorAll('input[name="fooditems"]');
+        const totalPriceElement = document.getElementById('total-price');
+        const hiddenTotal = document.getElementById('hidden-total');
+
+        function calculateTotalPrice() {
+            let total = 0;
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    const quantityInput = document.querySelector(`input[name="quantity_${checkbox.value}"]`);
+                    const priceText = checkbox.closest('tr').querySelector('td:nth-child(4)').textContent.trim();
+                    const price = parseFloat(priceText.replace(/[^\d.]/g, ''));
+                    const quantity = parseInt(quantityInput.value, 10) || 1;
+                    if (!isNaN(price)) {
+                        total += price * quantity;
+                    }
+                }
+            });
+
+            totalPriceElement.textContent = total.toFixed(2);
+            hiddenTotal.value = total.toFixed(2); // ✅ Sync with backend
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', calculateTotalPrice);
+        });
+
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', calculateTotalPrice);
+        });
+
+        // Trigger once to initialize if needed
+        calculateTotalPrice();
+    });
+</script>-->
+
+
+</body>
+
+</html>

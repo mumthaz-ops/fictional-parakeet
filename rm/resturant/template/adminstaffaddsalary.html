@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Add Salary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add Staff Salary</h1>
+{% block content %}
+        <form  method="POST">
+            {% csrf_token %}
+            <label for="staff-name">Staff Name:</label>
+            <input type="text" id="name" name="name" placeholder="name" required>
+
+            <input type="date" id="name" name="sdate" placeholder="date" required>
+
+            <label for="salary">Salary Amount:</label>
+            <input type="number" id="salary" name="samount" placeholder="Enter Salary Amount" required>
+
+            <button type="submit">Add Salary</button>
+        </form>
+        <script>
+                                var msg="{{msg}}"
+                                if(msg!="")
+                                document.write(msg)
+                            </script>
+                            {% endblock %}
+        </script>
+    </div>
+</body>
+</html>

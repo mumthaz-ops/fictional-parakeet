@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, maximum-scale=1, initial-scale=1, user-scalable=0">
+
+    <!-- Site Metas -->
+    <title>Food Funday Restaurant - One page HTML Responsive</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <!-- color -->
+    <link id="changeable-colors" rel="stylesheet" href="{% static 'css/colors/orange.css' %}" />
+
+    <!-- Modernizer -->
+    <script src="{% static 'js/modernizer.js' %}"></script>
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <div id="loader">
+        <div id="status"></div>
+    </div>
+    <div id="site-header">
+        <header id="header" class="header-block-top">
+            <div class="container">
+                <div class="row">
+                    <div class="main-menu">
+                        <!-- navbar -->
+                        <nav class="navbar navbar-default" id="mainNav">
+                            <div class="navbar-header">
+                                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                                    <span class="sr-only">Toggle navigation</span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>
+                                </button>
+                                <div class="logo">
+                                    <a class="navbar-brand js-scroll-trigger logo-header" href="#">
+                                        <img src="{% static 'images/logo.png' %}" alt="">
+                                    </a>
+                                </div>
+                            </div>
+                            <div id="navbar" class="navbar-collapse collapse">
+                                <ul class="nav navbar-nav navbar-right">
+                                    <li class="active"><a href="/">Home</a></li>
+
+                                    <li><a href="/login">Login</a></li>
+                                    <li><a href="/register">Register</a></li>
+
+
+                                </ul>
+                            </div>
+                            <!-- end nav-collapse -->
+                        </nav>
+                        <!-- end navbar -->
+                    </div>
+                </div>
+                <!-- end row -->
+            </div>
+            <!-- end container-fluid -->
+        </header>
+        <!-- end header -->
+    </div>
+	<!-- end site-header -->
+    <div class="special-menu pad-top-100 parallax">
+        <div id="menu" class="menu-main pad-top-100 pad-bottom-100">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
+                        <h2 class="block-title text-center">
+						Our Staff Requests
+                        </h2>
+                      <br/><br/><br/>
+                    </div>
+
+                    <div class="tab-menu">
+                        <table class="table table-stripped">
+                                <tr>
+                                  <th>NAME</th>
+                                  <th>PHONE NUMBER</th>
+                                  <th>EMAIL</th>
+                                  <th>IMAGE</th>
+                                </tr>
+                                {% for c in x %}
+                                <tr>
+                                  <td>{{c.1}}</td>
+                                  <td>{{c.2}}</td>
+                                  <td>{{c.3}}</td>
+                                  <td><img src="{{c.5}}" width="100" height="100"> </td>
+                                                                        <td><button class="btn btn-dark"><a href="/adminstaffapproval?email={{c.3}}">Approval</a></button></td>
+
+                                  <td><button class="btn btn-dark"><a href="/staffdelete?email={{c.3}}">DELETE</a></button></td>
+                                </tr>
+                                {% endfor %}
+                              </table>
+
+                            </div>
+                            <br/><br/>
+ <div class="wow fadeIn" data-wow-duration="1s" data-wow-delay="0.1s">
+                        <h2 class="block-title text-center">
+						Approved Staff
+                        </h2>
+                      <br/><br/><br/>
+                    </div>
+
+                    <div class="tab-menu">
+                        <table class="table table-stripped">
+                                <tr>
+                                  <th>NAME</th>
+                                  <th>PHONE NUMBER</th>
+                                  <th>EMAIL</th>
+                                  <th>IMAGE</th>
+                                </tr>
+                                {% for c in y %}
+                                <tr>
+                                  <td>{{c.1}}</td>
+                                  <td>{{c.2}}</td>
+                                  <td>{{c.3}}</td>
+                                  <td><img src="{{c.5}}" width="100" height="100"> </td>
+
+                                  <td><button class="btn btn-dark"><a href="/staffdelete?email={{c.3}}">DELETE</a></button></td>
+                                  <td><button class="btn btn-dark"><a href="/adminstaffaddsalary?sid={{c.0}}">Add salary</a></button></td>
+                                  <td><button class="btn btn-dark"><a href="/adminstaffviewsalary?sid={{c.0}}">View salary</a></button></td>
+
+                                </tr>
+                                {% endfor %}
+                              </table>
+
+                            </div>
+
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'js/all.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'js/custom.js' %}"></script>
+</body>
+</html>
